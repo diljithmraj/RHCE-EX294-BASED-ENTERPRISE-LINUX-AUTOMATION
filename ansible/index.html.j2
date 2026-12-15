@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ ansible_facts['hostname'] }}</title>
+</head>
+<body>
+  <h1>Welcome to {{ ansible_facts['hostname'] }}</h1>
+  <ul>
+    <li>Target Hostname: {{ ansible_facts['hostname'] }}</li>
+    <li>IPv4 Address: {{ ansible_facts['default_ipv4']['address'] }}</li>
+  </ul>
+  <table border="1">
+  <tr><th>Filesystem</th><th>Size</th><th>Available</th><th>Mounted on</th></tr>
+  {% for m in ansible_facts['mounts'] %}
+  <tr>
+    <td>{{ m.device }}</td>
+    <td>{{ m.size_total | filesizeformat(true) }}</td>
+    <td>{{ m.size_available | filesizeformat(true) }}</td>
+    <td>{{ m.mount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</body>
+</html>
